@@ -41,3 +41,31 @@ def handle_login() -> Dict[str, Any] | None:
     except ValueError as e:
         print(f"Errore: {e}")
         return None
+
+def user_dashboard(user: Dict[str, Any]) -> None:
+    """Inizializza la dashboard dell'utente"""  
+
+    #Ricevere user (un dizionario con i dati dell'utente loggato)
+    # e avviare un ciclo infinito per mostrare le opzioni a schermo
+    # (aggiungi, visualizza, cerca, modifica, elimina veicolo, logout — 
+    # più l'opzione admin solo se user["role"] == "admin").
+
+    while True:
+        print(f"Benvenuto, {user['username']}! Scegli un'opzione: ")
+        options = int(input("Digita 1 per Aggiungere un veicolo. \nDigita 2 per visualizzare i tuoi veicoli. \nDigita 3 per cercare tra i tuoi veicoli. \nDigita 4 per modificare un veicolo. \nDigita 5 per eliminare un veicolo. \nDigita 0 per uscire.")).strip()
+        try:
+            if options == 0:
+                print("Uscita dal menu. Arrivederci!")
+                break
+            elif options == 1:
+                VehicleRepository.add_vehicle()
+            elif options == 2:
+                VehicleRepository.get_vehicles_by_user()
+            elif options == 3:
+                VehicleRepository.search_vehicles()
+            elif options == 4:
+                VehicleRepository.update_vehicle()
+            elif options == 5:
+                VehicleRepository.delete_vehicle()
+            if options == 6 and 
+        except ValueError, Exception

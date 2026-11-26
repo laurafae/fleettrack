@@ -19,9 +19,10 @@ def validate_non_empty_string(value: str, field_name: str, min_len: int = 2) -> 
 
 def validate_password(password: str) -> str:
     """Verifica i requisiti minimi della password."""
-    if len(password) < 6:
+    clean_password = password.strip()
+    if len(clean_password) < 6:
         raise ValueError("La password deve contenere almeno 6 caratteri.")
-    return password
+    return clean_password
 
 
 def validate_license_plate(plate: str) -> str:
