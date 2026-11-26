@@ -52,20 +52,30 @@ def user_dashboard(user: Dict[str, Any]) -> None:
 
     while True:
         print(f"Benvenuto, {user['username']}! Scegli un'opzione: ")
-        options = int(input("Digita 1 per Aggiungere un veicolo. \nDigita 2 per visualizzare i tuoi veicoli. \nDigita 3 per cercare tra i tuoi veicoli. \nDigita 4 per modificare un veicolo. \nDigita 5 per eliminare un veicolo. \nDigita 0 per uscire.")).strip()
         try:
-            if options == 0:
+            if user["role"] == "admin":
+                print("Digita 6 per Pannello Admin.")
+            options = input("Digita 1 per Aggiungere un veicolo. \nDigita 2 per visualizzare i tuoi veicoli. \nDigita 3 per cercare tra i tuoi veicoli. \nDigita 4 per modificare un veicolo. \nDigita 5 per eliminare un veicolo. \nDigita 0 per uscire.").strip()
+
+            if options == "0":
                 print("Uscita dal menu. Arrivederci!")
                 break
-            elif options == 1:
+            elif options == "1":
                 VehicleRepository.add_vehicle()
-            elif options == 2:
+            elif options == "2":
                 VehicleRepository.get_vehicles_by_user()
-            elif options == 3:
+            elif options == "3":
                 VehicleRepository.search_vehicles()
-            elif options == 4:
+            elif options == "4":
                 VehicleRepository.update_vehicle()
-            elif options == 5:
+            elif options == "5":
                 VehicleRepository.delete_vehicle()
-            if options == 6 and 
-        except ValueError, Exception
+            elif options == "6" and user["role"] == "admin":
+                admin_dashboard(user)
+            else:
+                print("Selezione non valida")
+        except ValueError as e:
+            print(f"Errore: {e}")
+        except Exception as e:
+            print(f"Errore: {e}")
+
